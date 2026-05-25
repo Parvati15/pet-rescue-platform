@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawRescue 2026</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🐾 PawRescue</div>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by breed or name..." onkeyup="handleSearch()">
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Find Your Best Friend</h1>
+    <p>Adopt rescued pets and give them a loving home.</p>
+</section>
+
+<!-- REPORT BUTTON -->
+<section class="hero report-section">
+    <h2>Found an Animal Without Shelter?</h2>
+    <p>Report the animal to help rescue teams reach faster.</p>
+    <button onclick="openRescueModal()">Report Rescue</button>
+</section>
+
+<!-- AVAILABLE PETS -->
+<div class="container">
+    <h2>🐶 Available Pets</h2>
+    <div class="pet-grid" id="petContainer"></div>
+</div>
+
+<!-- LIKED PETS -->
+<div class="container">
+    <h2>❤️ Liked Pets</h2>
+    <div class="pet-grid" id="likedContainer"></div>
+</div>
+
+<!-- REPORTED ANIMALS -->
+<div class="container">
+    <h2>🚨 Reported Animals</h2>
+    <div class="pet-grid" id="reportedContainer"></div>
+</div>
+
+<!-- ADOPTION MODAL -->
+<div id="adoptModal" class="modal">
+<div class="modal-content">
+<span class="close-btn" onclick="closeModal()">&times;</span>
+<h2>Adoption Request</h2><br>
+<form onsubmit="submitAdoption(event)">
+<label><b>Name Of the Adopter<b></label><br>
+<input class="input" placeholder="Full Name" required>
+<label><b>Email<b></label><br>
+<input class="input" type="email" placeholder="Email Address" required>
+<label><b>Reason for adoption<b></label>
+<textarea class="textarea" placeholder="Why do you want to adopt?" required></textarea>
+<button class="submit-btn">Submit Request</button>
+</form>
+</div>
+</div>
+
+<!-- RESCUE MODAL -->
+<div id="rescueModal" class="modal">
+<div class="modal-content">
+<span class="close-btn" onclick="closeRescueModal()">&times;</span>
+<h2>Rescue Report</h2><br>
+<form onsubmit="submitRescue(event)">
+<label>Animal</label>
+<input class="input" id="rType" required>
+<label>Location</label>
+<input class="input" id="rLocation" required>
+<label>Condition</label>
+<input class="input" id="rCondition" required>
+<label>Image</label>
+<input class="input" type="file" id="rImg" required>
+<button class="submit-btn">Submit Report</button>
+</form>
+</div>
+</div>
+
+<div id="pets-container"></div>
+
+</body>
+</html>

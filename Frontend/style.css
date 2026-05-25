@@ -1,0 +1,175 @@
+:root{
+    --primary:#ff7e67;
+    --secondary:#6c5ce7;
+    --accent:#00cec9;
+    --glass:rgba(255,255,255,0.75);
+    --dark:#2d3436;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:system-ui,sans-serif;
+}
+
+body{
+    background:
+        linear-gradient(rgba(255,245,242,0.9),rgba(233,240,255,0.9)),
+        url("assets/images/bg-paw.jpg");
+    background-size:cover;
+    background-attachment:fixed;
+    color:var(--dark);
+}
+
+/* NAVBAR */
+navbar{
+    display:flex;
+    align-items:center;
+    padding:1rem 8%;
+    background:var(--glass);
+    backdrop-filter:blur(15px);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+logo{
+    font-size:1.8rem;
+    font-weight:800;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+search-box{
+    margin-left:auto;
+}
+
+search-box input{
+    padding:12px 22px;
+    border-radius:30px;
+    border:none;
+    outline:none;
+    width:260px;
+}
+
+/* SECTIONS */
+hero{
+    margin:30px 8%;
+    padding:60px 5%;
+    border-radius:25px;
+    background:rgba(255,255,255,0.65);
+    text-align:center;
+    background-color: lightgray;
+}
+
+hero h1{ font-size:3rem; }
+
+report-section button{
+    margin-top:20px;
+    padding:14px 26px;
+    border:none;
+    border-radius:18px;
+    background:linear-gradient(135deg,var(--accent),var(--secondary));
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* GRID */
+container{ padding:2rem 8%; }
+
+pet-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:40px;
+}
+
+pet-card{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,0.07);
+    transition:0.3s;
+}
+
+pet-card:hover{ transform:translateY(-8px); }
+
+pet-img{
+    height:230px;
+    background-size:cover;
+    background-position:center;
+}
+
+pet-info{
+    padding:20px;
+    text-align:center;
+}
+
+actions{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+btn-adopt{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--primary),#ff4d4d);
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+btn-love{
+    padding:12px 15px;
+    border-radius:14px;
+    border:1px solid #ddd;
+    cursor:pointer;
+}
+
+btn-love.active{ background:#ffeaea; }
+
+/* MODALS */
+modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:2000;
+}
+
+modal-content{
+    background:white;
+    max-width:520px;
+    margin:80px auto;
+    padding:35px;
+    border-radius:30px;
+}
+
+close-btn{
+    float:right;
+    font-size:1.4rem;
+    cursor:pointer;
+}
+
+input,.textarea{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border-radius:12px;
+    border:1px solid #ccc;
+}
+
+submit-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:var(--secondary);
+    color:white;
+    font-weight:700;
+}
